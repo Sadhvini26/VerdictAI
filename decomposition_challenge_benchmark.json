@@ -1,0 +1,154 @@
+{
+  "description": "Fictional challenge corpus for paired query-decomposition retrieval evaluation.",
+  "sha256": {
+    "aster_benefits_2024.pdf": "030a936a0d73f7222cb1c8f178e7ccef3cd60b328f8038c2e9e47f10abc5f140",
+    "beacon_hospital_2024.pdf": "9e3bff16a10e6f40f28670b43821b3e8d859ac237d02dc5ff019df82228d37c8",
+    "cobalt_procurement_2024.pdf": "18265bb68a2b52713a28038eaee89078942014f9affe31a9a20b0111dcbd757b",
+    "delta_archive_2024.pdf": "64588554cac96f81f3fe566bff4c560e9802057fdfbefdfe38e8e6660407121a"
+  },
+  "cases": [
+    {
+      "query": "Compare the Aster benefits register and Beacon hospital portal: what did each panel find about consent, retention, and access, and what did it order for each issue?",
+      "relevant": [
+        [
+          "aster_benefits_2024.pdf",
+          "2"
+        ],
+        [
+          "aster_benefits_2024.pdf",
+          "4"
+        ],
+        [
+          "aster_benefits_2024.pdf",
+          "7"
+        ],
+        [
+          "beacon_hospital_2024.pdf",
+          "2"
+        ],
+        [
+          "beacon_hospital_2024.pdf",
+          "4"
+        ],
+        [
+          "beacon_hospital_2024.pdf",
+          "7"
+        ]
+      ]
+    },
+    {
+      "query": "Compare the Cobalt procurement contract with the Delta archive migration: what were the delivery, notice, and remedy findings in each record?",
+      "relevant": [
+        [
+          "cobalt_procurement_2024.pdf",
+          "2"
+        ],
+        [
+          "cobalt_procurement_2024.pdf",
+          "4"
+        ],
+        [
+          "cobalt_procurement_2024.pdf",
+          "7"
+        ],
+        [
+          "delta_archive_2024.pdf",
+          "2"
+        ],
+        [
+          "delta_archive_2024.pdf",
+          "4"
+        ],
+        [
+          "delta_archive_2024.pdf",
+          "7"
+        ]
+      ]
+    },
+    {
+      "query": "How did the Aster and Beacon records differ on retention periods and access-log oversight?",
+      "relevant": [
+        [
+          "aster_benefits_2024.pdf",
+          "4"
+        ],
+        [
+          "aster_benefits_2024.pdf",
+          "7"
+        ],
+        [
+          "beacon_hospital_2024.pdf",
+          "4"
+        ],
+        [
+          "beacon_hospital_2024.pdf",
+          "7"
+        ]
+      ]
+    },
+    {
+      "query": "How did Cobalt and Delta differ on the validity of notice and the final remedy?",
+      "relevant": [
+        [
+          "cobalt_procurement_2024.pdf",
+          "4"
+        ],
+        [
+          "cobalt_procurement_2024.pdf",
+          "7"
+        ],
+        [
+          "delta_archive_2024.pdf",
+          "4"
+        ],
+        [
+          "delta_archive_2024.pdf",
+          "7"
+        ]
+      ]
+    },
+    {
+      "query": "What consent control did the Aster panel require, and what notice method did the Cobalt panel require?",
+      "relevant": [
+        [
+          "aster_benefits_2024.pdf",
+          "2"
+        ],
+        [
+          "cobalt_procurement_2024.pdf",
+          "4"
+        ]
+      ]
+    },
+    {
+      "query": "Across Aster, Beacon, Cobalt and Delta, compare the required access audit, named credentials, performance-bond relief and archive restoration.",
+      "relevant": [
+        [
+          "aster_benefits_2024.pdf",
+          "7"
+        ],
+        [
+          "beacon_hospital_2024.pdf",
+          "7"
+        ],
+        [
+          "cobalt_procurement_2024.pdf",
+          "7"
+        ],
+        [
+          "delta_archive_2024.pdf",
+          "7"
+        ]
+      ]
+    },
+    {
+      "query": "What did the Aster panel find about the preselected consent box?",
+      "relevant": [
+        [
+          "aster_benefits_2024.pdf",
+          "2"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "sha256": {
+    "contract_2022.pdf": "859bcd6a7edab735d142aa2a80ab03f8fa75e83f2470d228a8c94cd69e743479",
+    "digital_privacy_2022.pdf": "c3793656df5f63d82bd228ad56be147d8f97cf3aa8663c044c020b2feb128f65",
+    "employment_2023.pdf": "e790d70b50fd9ab1bdd355d9c8a60d4af4127c417e6a19336f24d96ff827d0be",
+    "privacy_2017.pdf": "04c3350ca88511ebe078a67b6e5790265e51cd8d037d945ba84e46ddac204689",
+    "property_2020.pdf": "d55555baa0bdeb1745e6c92384ec29190148bb97f28f9fe565699a37411b595d"
+  },
+  "cases": [
+    {
+      "query": "Explain privacy cases in India from 2017",
+      "relevant": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ]
+      ]
+    },
+    {
+      "query": "Explain privacy cases from 2022",
+      "relevant": [
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "2"
+        ]
+      ]
+    },
+    {
+      "query": "Explain property disputes from 2020",
+      "relevant": [
+        [
+          "property_2020.pdf",
+          "1"
+        ],
+        [
+          "property_2020.pdf",
+          "2"
+        ]
+      ]
+    },
+    {
+      "query": "Explain employment disputes in the United Kingdom",
+      "relevant": [
+        [
+          "employment_2023.pdf",
+          "1"
+        ],
+        [
+          "employment_2023.pdf",
+          "2"
+        ]
+      ]
+    },
+    {
+      "query": "Explain Supreme Court cases from 2022",
+      "relevant": [
+        [
+          "contract_2022.pdf",
+          "1"
+        ],
+        [
+          "contract_2022.pdf",
+          "2"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "2"
+        ]
+      ]
+    },
+    {
+      "query": "Explain privacy cases",
+      "relevant": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "2"
+        ]
+      ]
+    },
+    {
+      "query": "Explain judgments from 2099",
+      "relevant": []
+    },
+    {
+      "query": "Compare the privacy issues in the 2017 case with the privacy issues in the 2022 case. What findings were made in each?",
+      "relevant": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "2"
+        ]
+      ]
+    },
+    {
+      "query": "For Supreme Court cases from 2022, explain the contract law delivery dispute and the privacy disclosure dispute. What findings and unresolved issues appear in each?",
+      "relevant": [
+        [
+          "contract_2022.pdf",
+          "1"
+        ],
+        [
+          "contract_2022.pdf",
+          "2"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "2"
+        ]
+      ]
+    },
+    {
+      "query": "In the privacy case from 2017, what information was collected and what changes did the court require to the notice and retention practices?",
+      "relevant": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ]
+      ]
+    },
+    {
+      "query": "Explain privacy cases from 2099 and contract law cases from 2099.",
+      "relevant": []
+    }
+  ]
+}

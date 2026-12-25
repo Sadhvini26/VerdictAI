@@ -1,0 +1,1238 @@
+{
+  "method": "paired metadata-filtering ablation",
+  "k": 3,
+  "repetitions": 3,
+  "candidate_limit_per_retriever": 9,
+  "models": {
+    "embedding": "avsolatorio/GIST-large-Embedding-v0",
+    "reranker": "BAAI/bge-reranker-large"
+  },
+  "cases": [
+    {
+      "query": "Explain privacy cases in India from 2017",
+      "relevant": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ]
+      ]
+    },
+    {
+      "query": "Explain privacy cases from 2022",
+      "relevant": [
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "2"
+        ]
+      ]
+    },
+    {
+      "query": "Explain property disputes from 2020",
+      "relevant": [
+        [
+          "property_2020.pdf",
+          "1"
+        ],
+        [
+          "property_2020.pdf",
+          "2"
+        ]
+      ]
+    },
+    {
+      "query": "Explain employment disputes in the United Kingdom",
+      "relevant": [
+        [
+          "employment_2023.pdf",
+          "1"
+        ],
+        [
+          "employment_2023.pdf",
+          "2"
+        ]
+      ]
+    },
+    {
+      "query": "Explain Supreme Court cases from 2022",
+      "relevant": [
+        [
+          "contract_2022.pdf",
+          "1"
+        ],
+        [
+          "contract_2022.pdf",
+          "2"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "2"
+        ]
+      ]
+    },
+    {
+      "query": "Explain privacy cases",
+      "relevant": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "2"
+        ]
+      ]
+    },
+    {
+      "query": "Explain judgments from 2099",
+      "relevant": []
+    }
+  ],
+  "corpus_sha256": {
+    "contract_2022.pdf": "859bcd6a7edab735d142aa2a80ab03f8fa75e83f2470d228a8c94cd69e743479",
+    "digital_privacy_2022.pdf": "c3793656df5f63d82bd228ad56be147d8f97cf3aa8663c044c020b2feb128f65",
+    "employment_2023.pdf": "e790d70b50fd9ab1bdd355d9c8a60d4af4127c417e6a19336f24d96ff827d0be",
+    "privacy_2017.pdf": "04c3350ca88511ebe078a67b6e5790265e51cd8d037d945ba84e46ddac204689",
+    "property_2020.pdf": "d55555baa0bdeb1745e6c92384ec29190148bb97f28f9fe565699a37411b595d"
+  },
+  "summary": {
+    "unfiltered": {
+      "precision": 0.7777777777777778,
+      "recall": 0.9166666666666666,
+      "f1": 0.819047619047619,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 0.7777777777777778,
+      "positive_queries": 6,
+      "negative_pass_rate": 0,
+      "median_seconds": 10.705266100005247
+    },
+    "filtered": {
+      "precision": 0.7777777777777778,
+      "recall": 0.9166666666666666,
+      "f1": 0.819047619047619,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "positive_queries": 6,
+      "negative_pass_rate": 1,
+      "median_seconds": 2.6078885999741033
+    }
+  },
+  "rows": [
+    {
+      "case": 0,
+      "query": "Explain privacy cases in India from 2017",
+      "repeat": 1,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ]
+      ],
+      "seconds": 23.806685100018512,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 0.6666666666666666,
+      "returned": 3,
+      "tp": 2
+    },
+    {
+      "case": 0,
+      "query": "Explain privacy cases in India from 2017",
+      "repeat": 1,
+      "mode": "filtered",
+      "pages": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 1.9700434999540448,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 2,
+      "tp": 2
+    },
+    {
+      "case": 0,
+      "query": "Explain privacy cases in India from 2017",
+      "repeat": 2,
+      "mode": "filtered",
+      "pages": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 2.0478295999928378,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 2,
+      "tp": 2
+    },
+    {
+      "case": 0,
+      "query": "Explain privacy cases in India from 2017",
+      "repeat": 2,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ]
+      ],
+      "seconds": 8.338223200000357,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 0.6666666666666666,
+      "returned": 3,
+      "tp": 2
+    },
+    {
+      "case": 0,
+      "query": "Explain privacy cases in India from 2017",
+      "repeat": 3,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ]
+      ],
+      "seconds": 9.340676599997096,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 0.6666666666666666,
+      "returned": 3,
+      "tp": 2
+    },
+    {
+      "case": 0,
+      "query": "Explain privacy cases in India from 2017",
+      "repeat": 3,
+      "mode": "filtered",
+      "pages": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 2.589801600028295,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 2,
+      "tp": 2
+    },
+    {
+      "case": 1,
+      "query": "Explain privacy cases from 2022",
+      "repeat": 1,
+      "mode": "filtered",
+      "pages": [
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 2.517945100029465,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 2,
+      "tp": 2
+    },
+    {
+      "case": 1,
+      "query": "Explain privacy cases from 2022",
+      "repeat": 1,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "2"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 10.547760899993591,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 0.6666666666666666,
+      "returned": 3,
+      "tp": 2
+    },
+    {
+      "case": 1,
+      "query": "Explain privacy cases from 2022",
+      "repeat": 2,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "2"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 10.942516300012358,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 0.6666666666666666,
+      "returned": 3,
+      "tp": 2
+    },
+    {
+      "case": 1,
+      "query": "Explain privacy cases from 2022",
+      "repeat": 2,
+      "mode": "filtered",
+      "pages": [
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 2.475893700029701,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 2,
+      "tp": 2
+    },
+    {
+      "case": 1,
+      "query": "Explain privacy cases from 2022",
+      "repeat": 3,
+      "mode": "filtered",
+      "pages": [
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 2.462027899979148,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 2,
+      "tp": 2
+    },
+    {
+      "case": 1,
+      "query": "Explain privacy cases from 2022",
+      "repeat": 3,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "2"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 10.233339100028388,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 0.6666666666666666,
+      "returned": 3,
+      "tp": 2
+    },
+    {
+      "case": 2,
+      "query": "Explain property disputes from 2020",
+      "repeat": 1,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "property_2020.pdf",
+          "1"
+        ],
+        [
+          "property_2020.pdf",
+          "2"
+        ],
+        [
+          "contract_2022.pdf",
+          "1"
+        ]
+      ],
+      "seconds": 10.297605900035705,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 0.6666666666666666,
+      "returned": 3,
+      "tp": 2
+    },
+    {
+      "case": 2,
+      "query": "Explain property disputes from 2020",
+      "repeat": 1,
+      "mode": "filtered",
+      "pages": [
+        [
+          "property_2020.pdf",
+          "1"
+        ],
+        [
+          "property_2020.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 2.721446499985177,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 2,
+      "tp": 2
+    },
+    {
+      "case": 2,
+      "query": "Explain property disputes from 2020",
+      "repeat": 2,
+      "mode": "filtered",
+      "pages": [
+        [
+          "property_2020.pdf",
+          "1"
+        ],
+        [
+          "property_2020.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 2.6078885999741033,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 2,
+      "tp": 2
+    },
+    {
+      "case": 2,
+      "query": "Explain property disputes from 2020",
+      "repeat": 2,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "property_2020.pdf",
+          "1"
+        ],
+        [
+          "property_2020.pdf",
+          "2"
+        ],
+        [
+          "contract_2022.pdf",
+          "1"
+        ]
+      ],
+      "seconds": 10.429456100042444,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 0.6666666666666666,
+      "returned": 3,
+      "tp": 2
+    },
+    {
+      "case": 2,
+      "query": "Explain property disputes from 2020",
+      "repeat": 3,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "property_2020.pdf",
+          "1"
+        ],
+        [
+          "property_2020.pdf",
+          "2"
+        ],
+        [
+          "contract_2022.pdf",
+          "1"
+        ]
+      ],
+      "seconds": 10.80600380001124,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 0.6666666666666666,
+      "returned": 3,
+      "tp": 2
+    },
+    {
+      "case": 2,
+      "query": "Explain property disputes from 2020",
+      "repeat": 3,
+      "mode": "filtered",
+      "pages": [
+        [
+          "property_2020.pdf",
+          "1"
+        ],
+        [
+          "property_2020.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 2.4204055999871343,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 2,
+      "tp": 2
+    },
+    {
+      "case": 3,
+      "query": "Explain employment disputes in the United Kingdom",
+      "repeat": 1,
+      "mode": "filtered",
+      "pages": [
+        [
+          "employment_2023.pdf",
+          "1"
+        ],
+        [
+          "employment_2023.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 2.748307100031525,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 2,
+      "tp": 2
+    },
+    {
+      "case": 3,
+      "query": "Explain employment disputes in the United Kingdom",
+      "repeat": 1,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "employment_2023.pdf",
+          "1"
+        ],
+        [
+          "employment_2023.pdf",
+          "2"
+        ],
+        [
+          "privacy_2017.pdf",
+          "1"
+        ]
+      ],
+      "seconds": 11.333441899972968,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 0.6666666666666666,
+      "returned": 3,
+      "tp": 2
+    },
+    {
+      "case": 3,
+      "query": "Explain employment disputes in the United Kingdom",
+      "repeat": 2,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "employment_2023.pdf",
+          "1"
+        ],
+        [
+          "employment_2023.pdf",
+          "2"
+        ],
+        [
+          "privacy_2017.pdf",
+          "1"
+        ]
+      ],
+      "seconds": 11.242319900018629,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 0.6666666666666666,
+      "returned": 3,
+      "tp": 2
+    },
+    {
+      "case": 3,
+      "query": "Explain employment disputes in the United Kingdom",
+      "repeat": 2,
+      "mode": "filtered",
+      "pages": [
+        [
+          "employment_2023.pdf",
+          "1"
+        ],
+        [
+          "employment_2023.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 2.9988696999498643,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 2,
+      "tp": 2
+    },
+    {
+      "case": 3,
+      "query": "Explain employment disputes in the United Kingdom",
+      "repeat": 3,
+      "mode": "filtered",
+      "pages": [
+        [
+          "employment_2023.pdf",
+          "1"
+        ],
+        [
+          "employment_2023.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 2.9349195000249892,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 2,
+      "tp": 2
+    },
+    {
+      "case": 3,
+      "query": "Explain employment disputes in the United Kingdom",
+      "repeat": 3,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "employment_2023.pdf",
+          "1"
+        ],
+        [
+          "employment_2023.pdf",
+          "2"
+        ],
+        [
+          "privacy_2017.pdf",
+          "1"
+        ]
+      ],
+      "seconds": 11.66370299999835,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 0.6666666666666666,
+      "returned": 3,
+      "tp": 2
+    },
+    {
+      "case": 4,
+      "query": "Explain Supreme Court cases from 2022",
+      "repeat": 1,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "contract_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "contract_2022.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 11.108284900023136,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 3,
+      "tp": 3
+    },
+    {
+      "case": 4,
+      "query": "Explain Supreme Court cases from 2022",
+      "repeat": 1,
+      "mode": "filtered",
+      "pages": [
+        [
+          "contract_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "contract_2022.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 4.942664400034118,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 3,
+      "tp": 3
+    },
+    {
+      "case": 4,
+      "query": "Explain Supreme Court cases from 2022",
+      "repeat": 2,
+      "mode": "filtered",
+      "pages": [
+        [
+          "contract_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "contract_2022.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 4.810898200026713,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 3,
+      "tp": 3
+    },
+    {
+      "case": 4,
+      "query": "Explain Supreme Court cases from 2022",
+      "repeat": 2,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "contract_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "contract_2022.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 10.6358898000326,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 3,
+      "tp": 3
+    },
+    {
+      "case": 4,
+      "query": "Explain Supreme Court cases from 2022",
+      "repeat": 3,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "contract_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "contract_2022.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 10.747237900039181,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 3,
+      "tp": 3
+    },
+    {
+      "case": 4,
+      "query": "Explain Supreme Court cases from 2022",
+      "repeat": 3,
+      "mode": "filtered",
+      "pages": [
+        [
+          "contract_2022.pdf",
+          "1"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ],
+        [
+          "contract_2022.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 5.018504599982407,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 3,
+      "tp": 3
+    },
+    {
+      "case": 5,
+      "query": "Explain privacy cases",
+      "repeat": 1,
+      "mode": "filtered",
+      "pages": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ]
+      ],
+      "seconds": 4.982344999967609,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 3,
+      "tp": 3
+    },
+    {
+      "case": 5,
+      "query": "Explain privacy cases",
+      "repeat": 1,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ]
+      ],
+      "seconds": 10.685071199957747,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 3,
+      "tp": 3
+    },
+    {
+      "case": 5,
+      "query": "Explain privacy cases",
+      "repeat": 2,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ]
+      ],
+      "seconds": 10.419911000004504,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 3,
+      "tp": 3
+    },
+    {
+      "case": 5,
+      "query": "Explain privacy cases",
+      "repeat": 2,
+      "mode": "filtered",
+      "pages": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ]
+      ],
+      "seconds": 4.996246399998199,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 3,
+      "tp": 3
+    },
+    {
+      "case": 5,
+      "query": "Explain privacy cases",
+      "repeat": 3,
+      "mode": "filtered",
+      "pages": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ]
+      ],
+      "seconds": 4.903332300018519,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 3,
+      "tp": 3
+    },
+    {
+      "case": 5,
+      "query": "Explain privacy cases",
+      "repeat": 3,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "privacy_2017.pdf",
+          "1"
+        ],
+        [
+          "privacy_2017.pdf",
+          "2"
+        ],
+        [
+          "digital_privacy_2022.pdf",
+          "1"
+        ]
+      ],
+      "seconds": 10.601040299981833,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "hit": 1.0,
+      "rr": 1.0,
+      "returned_precision": 1.0,
+      "returned": 3,
+      "tp": 3
+    },
+    {
+      "case": 6,
+      "query": "Explain judgments from 2099",
+      "repeat": 1,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "employment_2023.pdf",
+          "2"
+        ],
+        [
+          "employment_2023.pdf",
+          "1"
+        ],
+        [
+          "contract_2022.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 10.705266100005247,
+      "negative_pass": false,
+      "returned": 3
+    },
+    {
+      "case": 6,
+      "query": "Explain judgments from 2099",
+      "repeat": 1,
+      "mode": "filtered",
+      "pages": [],
+      "seconds": 0.00029469997389242053,
+      "negative_pass": true,
+      "returned": 0
+    },
+    {
+      "case": 6,
+      "query": "Explain judgments from 2099",
+      "repeat": 2,
+      "mode": "filtered",
+      "pages": [],
+      "seconds": 0.00042240001494064927,
+      "negative_pass": true,
+      "returned": 0
+    },
+    {
+      "case": 6,
+      "query": "Explain judgments from 2099",
+      "repeat": 2,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "employment_2023.pdf",
+          "2"
+        ],
+        [
+          "employment_2023.pdf",
+          "1"
+        ],
+        [
+          "contract_2022.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 10.887781800003722,
+      "negative_pass": false,
+      "returned": 3
+    },
+    {
+      "case": 6,
+      "query": "Explain judgments from 2099",
+      "repeat": 3,
+      "mode": "unfiltered",
+      "pages": [
+        [
+          "employment_2023.pdf",
+          "2"
+        ],
+        [
+          "employment_2023.pdf",
+          "1"
+        ],
+        [
+          "contract_2022.pdf",
+          "2"
+        ]
+      ],
+      "seconds": 11.067513799993321,
+      "negative_pass": false,
+      "returned": 3
+    },
+    {
+      "case": 6,
+      "query": "Explain judgments from 2099",
+      "repeat": 3,
+      "mode": "filtered",
+      "pages": [],
+      "seconds": 0.00026810000417754054,
+      "negative_pass": true,
+      "returned": 0
+    }
+  ]
+}

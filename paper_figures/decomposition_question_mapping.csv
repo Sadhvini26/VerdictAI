@@ -1,0 +1,8 @@
+﻿figure_id,question,recall_before,recall_after
+Q1,"Compare the Aster benefits register and Beacon hospital portal: what did each panel find about consent, retention, and access, and what did it order for each issue?",0.5,0.5
+Q2,"Compare the Cobalt procurement contract with the Delta archive migration: what were the delivery, notice, and remedy findings in each record?",0.5,0.6666666666666666
+Q3,How did the Aster and Beacon records differ on retention periods and access-log oversight?,0.75,1.0
+Q4,How did Cobalt and Delta differ on the validity of notice and the final remedy?,1.0,1.0
+Q5,"What consent control did the Aster panel require, and what notice method did the Cobalt panel require?",1.0,1.0
+Q6,"Across Aster, Beacon, Cobalt and Delta, compare the required access audit, named credentials, performance-bond relief and archive restoration.",1.0,1.0
+Q7,What did the Aster panel find about the preselected consent box?,1.0,1.0

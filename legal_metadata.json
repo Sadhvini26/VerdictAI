@@ -1,0 +1,52 @@
+{
+  "privacy_2017.pdf": {
+    "court": "Supreme Court",
+    "year": 2017,
+    "case": "DEMO-IND-001",
+    "jurisdiction": "India",
+    "topic": [
+      "Privacy",
+      "Fundamental Rights"
+    ]
+  },
+  "digital_privacy_2022.pdf": {
+    "court": "Supreme Court",
+    "year": 2022,
+    "case": "DEMO-IND-002",
+    "jurisdiction": "India",
+    "topic": [
+      "Privacy",
+      "Data Protection"
+    ]
+  },
+  "property_2020.pdf": {
+    "court": "High Court",
+    "year": 2020,
+    "case": "DEMO-IND-003",
+    "jurisdiction": "India",
+    "topic": [
+      "Property",
+      "Land Dispute"
+    ]
+  },
+  "contract_2022.pdf": {
+    "court": "Supreme Court",
+    "year": 2022,
+    "case": "DEMO-IND-004",
+    "jurisdiction": "India",
+    "topic": [
+      "Contract Law",
+      "Delivery Delay"
+    ]
+  },
+  "employment_2023.pdf": {
+    "court": "Employment Tribunal",
+    "year": 2023,
+    "case": "DEMO-UK-005",
+    "jurisdiction": "United Kingdom",
+    "topic": [
+      "Employment Law",
+      "Dismissal"
+    ]
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "audit_date": "2026-12-24",
+  "root": "C:\\sadh\\lq\\Legal-Query-RAG",
+  "configuration": {
+    "GROQ_MODEL": {
+      "project_file": "openai/gpt-oss-20b",
+      "effective_new_process": "openai/gpt-oss-20b"
+    },
+    "EMBEDDING_MODEL": {
+      "project_file": "avsolatorio/GIST-large-Embedding-v0",
+      "effective_new_process": "avsolatorio/GIST-large-Embedding-v0"
+    },
+    "RERANKER_MODEL": {
+      "project_file": "BAAI/bge-reranker-large",
+      "effective_new_process": "BAAI/bge-reranker-large"
+    },
+    "OPENAI_EVALUATOR_MODEL": {
+      "project_file": "gpt-4o-mini",
+      "effective_new_process": "gpt-4o-mini"
+    },
+    "MAX_REFINEMENTS": {
+      "project_file": "2",
+      "effective_new_process": "2"
+    },
+    "MIN_ANSWER_RELEVANCE": {
+      "project_file": "0.60",
+      "effective_new_process": "0.60"
+    },
+    "MIN_CONTEXT_RELEVANCE": {
+      "project_file": "0.50",
+      "effective_new_process": "0.50"
+    },
+    "MIN_GROUNDEDNESS": {
+      "project_file": "0.60",
+      "effective_new_process": "0.60"
+    },
+    "ALLOW_UNGROUNDED_FALLBACK": {
+      "project_file": "false",
+      "effective_new_process": "false"
+    },
+    "GRADIO_SERVER_NAME": {
+      "project_file": "127.0.0.1",
+      "effective_new_process": "127.0.0.1"
+    },
+    "GRADIO_SERVER_PORT": {
+      "project_file": "7860",
+      "effective_new_process": "7860"
+    },
+    "GRADIO_SHARE": {
+      "project_file": "false",
+      "effective_new_process": "false"
+    }
+  },
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "packages": {
+    "llama-index-core": "0.14.24",
+    "llama-index-llms-groq": "0.5.0",
+    "sentence-transformers": "5.1.2",
+    "transformers": "4.57.6",
+    "gradio": "5.49.1",
+    "torch": "2.15.0",
+    "openai": "1.109.1",
+    "faiss-cpu": "1.15.0",
+    "pypdf": "6.10.0",
+    "numpy": "2.3.5",
+    "python-dotenv": "1.2.3"
+  },
+  "pdfs": [
+    {
+      "path": "data\\constitutional_01.pdf",
+      "pages": 402,
+      "extracted_words": 203077,
+      "sha256": "f4e200f7780bdd21c94b81fdc37210cad7ae4ce65896f3c25dccfe9894b093b7"
+    },
+    {
+      "path": "data\\constitutional_02.pdf",
+      "pages": 341,
+      "extracted_words": 159214,
+      "sha256": "89ecc17f646343f211fc4963ef9d2c254e7291fec2fa8e639c30fab726e76602"
+    },
+    {
+      "path": "data\\contracts_01.pdf",
+      "pages": 46,
+      "extracted_words": 23841,
+      "sha256": "fdb043b5b872b9e16c6a8efcde0540ef24a5aed354eb6f0bdf9a58d6914bb5e0"
+    },
+    {
+      "path": "data\\contracts_02.pdf",
+      "pages": 237,
+      "extracted_words": 102723,
+      "sha256": "96544512cfcde273e2515ee4ecf16123852beeb49bd9f9e3be587c9ccf158032"
+    },
+    {
+      "path": "data\\criminal_01.pdf",
+      "pages": 345,
+      "extracted_words": 174059,
+      "sha256": "49f5cf4ac963a12e771b0324c6e1037a76079bfc135206df305a7e09997457ca"
+    },
+    {
+      "path": "data\\criminal_02.pdf",
+      "pages": 432,
+      "extracted_words": 192239,
+      "sha256": "7fe3fea217ef910bd90bc0800a889bd56dcb922e041435398e9d0e3a8b84f662"
+    },
+    {
+      "path": "data\\decomposition_challenge\\aster_benefits_2024.pdf",
+      "pages": 8,
+      "extracted_words": 1950,
+      "sha256": "030a936a0d73f7222cb1c8f178e7ccef3cd60b328f8038c2e9e47f10abc5f140"
+    },
+    {
+      "path": "data\\decomposition_challenge\\beacon_hospital_2024.pdf",
+      "pages": 8,
+      "extracted_words": 1898,
+      "sha256": "9e3bff16a10e6f40f28670b43821b3e8d859ac237d02dc5ff019df82228d37c8"
+    },
+    {
+      "path": "data\\decomposition_challenge\\cobalt_procurement_2024.pdf",
+      "pages": 8,
+      "extracted_words": 1889,
+      "sha256": "18265bb68a2b52713a28038eaee89078942014f9affe31a9a20b0111dcbd757b"
+    },
+    {
+      "path": "data\\decomposition_challenge\\delta_archive_2024.pdf",
+      "pages": 8,
+      "extracted_words": 1859,
+      "sha256": "64588554cac96f81f3fe566bff4c560e9802057fdfbefdfe38e8e6660407121a"
+    },
+    {
+      "path": "data\\Doc1.pdf",
+      "pages": 123,
+      "extracted_words": 41156,
+      "sha256": "8ce187c9de2e55a1e050a9c102e519bd8281b548721712d8dd1721ee38029d70"
+    },
+    {
+      "path": "data\\Doc10.pdf",
+      "pages": 46,
+      "extracted_words": 23841,
+      "sha256": "fdb043b5b872b9e16c6a8efcde0540ef24a5aed354eb6f0bdf9a58d6914bb5e0"
+    },
+    {
+      "path": "data\\Doc2.pdf",
+      "pages": 154,
+      "extracted_words": 73837,
+      "sha256": "755244b319834d9f256286d87d253de805f9c730757901c6de314800a66b8345"
+    },
+    {
+      "path": "data\\Doc3.pdf",
+      "pages": 910,
+      "extracted_words": 411401,
+      "sha256": "1a4b0c29d3f2aaee3e7cf0fb66d007bb49bcf57dea1cd502f7b33fc6c2c75299"
+    },
+    {
+      "path": "data\\Doc4.pdf",
+      "pages": 145,
+      "extracted_words": 55074,
+      "sha256": "47b622f8142002a7107d3d7530c87d0feba2c66a8c6b6d1c65ed2d8f69e19a7a"
+    },
+    {
+      "path": "data\\Doc5.pdf",
+      "pages": 255,
+      "extracted_words": 122061,
+      "sha256": "401cdbbc9bb821ed52857379098b0b3ab5f0fbd16ce750591877dd44e5e3ea30"
+    },
+    {
+      "path": "data\\Doc6.pdf",
+      "pages": 345,
+      "extracted_words": 155035,
+      "sha256": "b7c1eea4e3221c366560ecfe95fb3b04c5137267f5e7d786cf2686301084493f"
+    },
+    {
+      "path": "data\\Doc7.pdf",
+      "pages": 432,
+      "extracted_words": 192239,
+      "sha256": "7fe3fea217ef910bd90bc0800a889bd56dcb922e041435398e9d0e3a8b84f662"
+    },
+    {
+      "path": "data\\Doc8.pdf",
+      "pages": 345,
+      "extracted_words": 174059,
+      "sha256": "49f5cf4ac963a12e771b0324c6e1037a76079bfc135206df305a7e09997457ca"
+    },
+    {
+      "path": "data\\Doc9.pdf",
+      "pages": 237,
+      "extracted_words": 102723,
+      "sha256": "96544512cfcde273e2515ee4ecf16123852beeb49bd9f9e3be587c9ccf158032"
+    },
+    {
+      "path": "data\\metadata_samples\\contract_2022.pdf",
+      "pages": 2,
+      "extracted_words": 199,
+      "sha256": "859bcd6a7edab735d142aa2a80ab03f8fa75e83f2470d228a8c94cd69e743479"
+    },
+    {
+      "path": "data\\metadata_samples\\digital_privacy_2022.pdf",
+      "pages": 2,
+      "extracted_words": 193,
+      "sha256": "c3793656df5f63d82bd228ad56be147d8f97cf3aa8663c044c020b2feb128f65"
+    },
+    {
+      "path": "data\\metadata_samples\\employment_2023.pdf",
+      "pages": 2,
+      "extracted_words": 186,
+      "sha256": "e790d70b50fd9ab1bdd355d9c8a60d4af4127c417e6a19336f24d96ff827d0be"
+    },
+    {
+      "path": "data\\metadata_samples\\mismatch_test\\privacy_2017.pdf",
+      "pages": 2,
+      "extracted_words": 179,
+      "sha256": "d55555baa0bdeb1745e6c92384ec29190148bb97f28f9fe565699a37411b595d"
+    },
+    {
+      "path": "data\\metadata_samples\\privacy_2017.pdf",
+      "pages": 2,
+      "extracted_words": 202,
+      "sha256": "04c3350ca88511ebe078a67b6e5790265e51cd8d037d945ba84e46ddac204689"
+    },
+    {
+      "path": "data\\metadata_samples\\property_2020.pdf",
+      "pages": 2,
+      "extracted_words": 179,
+      "sha256": "d55555baa0bdeb1745e6c92384ec29190148bb97f28f9fe565699a37411b595d"
+    }
+  ],
+  "benchmarks": {
+    "retrieval_benchmark.json": {
+      "cases": 7,
+      "positive": 6,
+      "negative": 1,
+      "sha256_file_count": 5
+    },
+    "decomposition_benchmark.json": {
+      "cases": 11,
+      "positive": 9,
+      "negative": 2,
+      "sha256_file_count": 5
+    },
+    "decomposition_challenge_benchmark.json": {
+      "cases": 7,
+      "positive": 7,
+      "negative": 0,
+      "sha256_file_count": 4
+    }
+  },
+  "notebooks": [
+    {
+      "path": "notebooks\\Finetune_Llama3_with_LLaMA_Factory.ipynb",
+      "cells": 16,
+      "code_cells": 8,
+      "mentions_finetuning": true,
+      "named_models": [
+        "unsloth/llama-3-8b-Instruct-bnb-4bit",
+        "meta-llama/Meta-Llama-3-8B-Instruct"
+      ],
+      "training": "Historical LLaMA-Factory CLI QLoRA example; not called by app.py and not evidence of a completed current training run."
+    },
+    {
+      "path": "notebooks\\lqa_rag.ipynb",
+      "cells": 31,
+      "code_cells": 31,
+      "mentions_finetuning": false,
+      "named_models": [
+        "BAAI/bge-reranker-large",
+        "avsolatorio/GIST-large-Embedding-v0",
+        "llama-3.3-70b-versatile",
+        "wahid028/llama-3-merged-linear",
+        "wahid028/GIST-Law-Embed"
+      ]
+    }
+  ],
+  "test_methods": {
+    "test_api_configuration.py": 3,
+    "test_claim_repair.py": 9,
+    "test_context_sufficiency.py": 10,
+    "test_decomposition_challenge.py": 2,
+    "test_diagnosis_latency.py": 6,
+    "test_evaluation.py": 4,
+    "test_false_premise_review.py": 5,
+    "test_legal_evaluation_agent.py": 8,
+    "test_legal_review_flow.py": 11,
+    "test_metadata_extraction.py": 11,
+    "test_metadata_filter.py": 10,
+    "test_model_memory.py": 3,
+    "test_query_decomposition.py": 13,
+    "test_repair_pipeline.py": 4,
+    "test_research_comparison.py": 3,
+    "test_research_policy.py": 6,
+    "test_retrieval_integration.py": 4,
+    "test_retrieval_metrics.py": 15,
+    "test_retrieval_metrics_patch.py": 4,
+    "test_sensitive_legal_claims.py": 8
+  },
+  "source_sha256": {
+    "api_configuration.py": "b2af370dd1d8830281781f2d774fbe8774b864d573d7f48f2bcd518e02fd4fb7",
+    "app.py": "23c55b9b83d6dced337e1bdc38e08de30aede59da99278f509e9d5f3c98d9d42",
+    "apply_legal_evaluation_patch.py": "f9196c826f535dae5ea46099b0c9a394e6a03d6921276fd01afd0761a2a7d88c",
+    "apply_metadata_patch.py": "0e483d5f34d49fd1c769d7b5fb56531c1c6d7ce210fbcd7361368bc1ce9580b4",
+    "apply_metadata_review_patch.py": "fa456c68f705263a9cdc2dc15146a10ae64b90b942cf7170313e275b952aaf3c",
+    "apply_retrieval_metrics_patch.py": "fbf14f9bd7bfa3d35bb2397c96183d9ad1e1f3a16c26148f6d7590ccede87d27",
+    "claim_repair.py": "3a56c7f33a91e49fcba403a2d1148e17a0a9873574b7d17275b71fdbf4fff685",
+    "context_sufficiency.py": "a0880a69f2ad07d731e3d9c830fe09f3470661651726b7c27850d60e5a81aba8",
+    "decomposition_comparison.py": "94f3afbe25aae7964ccd721684b4c0ea1332ac0ff8f49a335c3d0f1f1c6462f2",
+    "diagnosis_latency.py": "76344a4eed1985bd52a14c5c38665625059889b5c1528c08c754f1a34f0668d3",
+    "evaluation.py": "4937f622082349358eec7296b65d9bed9dc163d99d6adf7d2a99bb3a5ade0bd9",
+    "evaluation_usage.py": "9694fd9f9f65fcf8158077b92b327004e66d47851c527ceee99a49ad5cc6fa2a",
+    "explainable_retrieval.py": "99011320d789b41fc9070256334390d3ab511aecb6ddb6f8acc76df103933e1d",
+    "failure_diagnosis.py": "b3d5f9ad0aacd3ca18593c4af4568df91bca151359b28b6a2f2ccc6a357af1a2",
+    "legal_evaluation_agent.py": "f01456ffd4606483e4507f66624d2e27c69db4c274a7f276180bcfe8aed805dc",
+    "legal_review_agent.py": "462bd24c158484975c7a5b52ab5d788eba84a3f53d257521a8b56faec50a01a4",
+    "metadata_extraction.py": "3458f1c02d308b6c2a4980f98ac2d842b5c53fcdd9b7708417e733b81f35205e",
+    "metadata_filter.py": "b091681842a2cc7cdfc65fa86bc78e9672e8fb1a522e0a9f79b8241ca1fefcfb",
+    "model_cache.py": "4c212e030074618fa55c10b109acd11f64e08462a34de3b4929871b300089562",
+    "model_memory.py": "b61f2dea07e72be7f337f62bc3af9d8fd6930d6e5c9efda3a7c043eb0a34b16f",
+    "prompt.py": "947e9380f7964e9b54afefdf659d457eacbbb9c012f6a4b5e645d82583535022",
+    "provider_limits.py": "945e8fbb416a3e884b1b6071cc974dbeb9d6c0282379165c31fc2ac7f1843fad",
+    "query_agents.py": "8235621d755f3486a56aeb56727adaf6b2280b145ebba94048d88dcc9b61f0f0",
+    "query_decomposition.py": "3d96a6ff446a089edb6e41689fa4ffa4fdf23d403fbc5557ea1d353c80e671f5",
+    "research_comparison.py": "75ba8a4fc857053426604436f20c1acf26fb50a17692ed4a1ba6c7a958674c78",
+    "research_policy.py": "a255b0fcf8bc3d230b5647e34ae08b76db83d3b604cf96cafaa09e0ee7302da1",
+    "retrieval_metrics.py": "c0f156056623889c7f5e7235c8ddf61369bf213b5452739cc41fd8a05e09343c"
+  },
+  "hardware": {
+    "processor": "Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz",
+    "logical_processors": 8,
+    "physical_ram_gib": 15.818561553955078,
+    "os_build": 26300,
+    "note": "Windows platform string is recorded without inferring a marketing edition."
+  },
+  "test_run": {
+    "tests_run": 139,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "successful": true
+  },
+  "duplicate_pdf_groups": [
+    [
+      "data\\contracts_01.pdf",
+      "data\\Doc10.pdf"
+    ],
+    [
+      "data\\contracts_02.pdf",
+      "data\\Doc9.pdf"
+    ],
+    [
+      "data\\criminal_01.pdf",
+      "data\\Doc8.pdf"
+    ],
+    [
+      "data\\criminal_02.pdf",
+      "data\\Doc7.pdf"
+    ],
+    [
+      "data\\metadata_samples\\mismatch_test\\privacy_2017.pdf",
+      "data\\metadata_samples\\property_2020.pdf"
+    ]
+  ],
+  "measurement_summary_file": ".runtime/audits/measurement-summary-20261224.json"
+}

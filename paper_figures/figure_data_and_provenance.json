@@ -1,0 +1,120 @@
+{
+  "status": "Historical development results; no new inference performed.",
+  "aggregation": "Positive-question macro quality; repeats averaged within metadata question. Metadata latency median over all observations; decomposition latency mean over all questions.",
+  "limitations": [
+    "Synthetic development data; no held-out validation.",
+    "No statistical confidence intervals inferred from these summary plots.",
+    "Decomposition has a larger computation budget.",
+    "No verifier-accuracy or repair-latency improvement established."
+  ],
+  "sources": {
+    "metadata": {
+      "path": "metadata-ablation-20261215T135327556826Z.json",
+      "sha256": "44d04419c5a5aecc9047993d82f2bb71f0f6722b8592ef5cb296890fff01b5a5",
+      "k": 3,
+      "models": {
+        "embedding": "avsolatorio/GIST-large-Embedding-v0",
+        "reranker": "BAAI/bge-reranker-large"
+      },
+      "row_count": 42
+    },
+    "small_decomposition": {
+      "path": ".runtime\\evaluations\\decomposition-ablation-20261215T150656452835Z.json",
+      "sha256": "c34ce486c5dda01de0c7dfccd47b96c5a4474c1e98119dee432b8963218ac951",
+      "k": 4,
+      "models": {
+        "embedding": "avsolatorio/GIST-large-Embedding-v0",
+        "reranker": "BAAI/bge-reranker-large",
+        "planner": "openai/gpt-oss-120b"
+      },
+      "row_count": 11
+    },
+    "challenge_decomposition": {
+      "path": ".runtime\\evaluations\\decomposition-ablation-20261216T154311373128Z.json",
+      "sha256": "6583b5f8eae93f4258aa70d2f1943e199b3341ab9522e14a859ec3f324c233fe",
+      "k": 6,
+      "models": {
+        "embedding": "avsolatorio/GIST-large-Embedding-v0",
+        "reranker": "BAAI/bge-reranker-large",
+        "planner": "openai/gpt-oss-120b"
+      },
+      "row_count": 7
+    }
+  },
+  "recomputed_summaries": {
+    "metadata": {
+      "unfiltered": {
+        "precision": 0.7777777777777778,
+        "recall": 0.9166666666666666,
+        "f1": 0.819047619047619,
+        "hit": 1.0,
+        "rr": 1.0,
+        "returned_precision": 0.7777777777777778,
+        "median_seconds": 10.705266100005247,
+        "positive_questions": 6,
+        "observations": 21,
+        "negative_pass_rate": 0
+      },
+      "filtered": {
+        "precision": 0.7777777777777778,
+        "recall": 0.9166666666666666,
+        "f1": 0.819047619047619,
+        "hit": 1.0,
+        "rr": 1.0,
+        "returned_precision": 1.0,
+        "median_seconds": 2.6078885999741033,
+        "positive_questions": 6,
+        "observations": 21,
+        "negative_pass_rate": 1
+      }
+    },
+    "small_decomposition": {
+      "before": {
+        "precision": 0.7222222222222222,
+        "recall": 1.0,
+        "f1": 0.8148148148148148,
+        "hit": 1.0,
+        "rr": 1.0,
+        "returned_precision": 1.0,
+        "mean_seconds_all": 4.017802418177863,
+        "positive_questions": 9,
+        "questions": 11
+      },
+      "after": {
+        "precision": 0.7222222222222222,
+        "recall": 1.0,
+        "f1": 0.8148148148148148,
+        "hit": 1.0,
+        "rr": 1.0,
+        "returned_precision": 1.0,
+        "mean_seconds_all": 5.712278636373495,
+        "positive_questions": 9,
+        "questions": 11
+      }
+    },
+    "challenge_decomposition": {
+      "before": {
+        "precision": 0.47619047619047616,
+        "recall": 0.8214285714285714,
+        "f1": 0.5693877551020409,
+        "hit": 1.0,
+        "rr": 0.9047619047619048,
+        "returned_precision": 0.47619047619047616,
+        "mean_seconds_all": 50.483694214307306,
+        "positive_questions": 7,
+        "questions": 7
+      },
+      "after": {
+        "precision": 0.5238095238095238,
+        "recall": 0.8809523809523809,
+        "f1": 0.6217687074829932,
+        "hit": 1.0,
+        "rr": 0.9285714285714286,
+        "returned_precision": 0.5238095238095238,
+        "mean_seconds_all": 101.25616499997808,
+        "positive_questions": 7,
+        "questions": 7
+      }
+    }
+  }
+}
