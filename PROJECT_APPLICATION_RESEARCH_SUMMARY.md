@@ -1,5 +1,7 @@
 # Legal Query RAG / VerdictAI: audited application and research summary
 
+**Historical document notice ? 25 December 2026:** The standalone claim/recovery research evaluation tools, provisional benchmark files and diagnosis latency-comparison interface have been removed. Production claim verification and failure diagnosis remain active. Benchmark-tool and 90-claim/30-scenario descriptions below record the earlier implementation, not currently available functionality. Saved historical measurements remain unchanged.
+
 **Audit date:** 24 December 2026.  
 **Workspace:** `C:\sadh\lq\Legal-Query-RAG`.
 

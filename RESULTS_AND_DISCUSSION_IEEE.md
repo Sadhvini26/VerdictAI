@@ -1,5 +1,7 @@
 ## VI. RESULTS AND DISCUSSION
 
+**Historical document notice ? 25 December 2026:** The standalone claim/recovery research evaluation tools, provisional benchmark files and diagnosis latency-comparison interface have been removed. Production claim verification and failure diagnosis remain active. Benchmark-tool and 90-claim/30-scenario descriptions below record the earlier implementation, not currently available functionality. Saved historical measurements remain unchanged.
+
 The results below are derived from saved paired retrieval experiments. They compare configurations within the implemented application rather than reproduce the published Legal Query RAG baseline. Claim-verification and failure-recovery outcomes are distinguished from retrieval measurements.
 
 ### A. Effect of Metadata Filtering

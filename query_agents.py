@@ -6,16 +6,11 @@ import json
 import os
 
 from research_policy import QualityScores, extract_tagged_answer
-from evaluation_usage import record_helper_call
 
 
 def _complete(prompt: str, *, json_mode: bool = False, max_tokens: int | None = None) -> str:
     """Run one constrained prompt without pulling in the CrewAI dependency stack."""
 
-    from research_execution import completion_override
-    override = completion_override()
-    if override is not None:
-        return override(prompt, json_mode=json_mode, max_tokens=max_tokens)
     from llama_index.llms.groq import Groq
 
     api_key = os.getenv("GROQ_API_KEY")
@@ -31,7 +26,6 @@ def _complete(prompt: str, *, json_mode: bool = False, max_tokens: int | None = 
         max_tokens=max_tokens if max_tokens is not None else (1024 if json_mode else 512),
         additional_kwargs={'response_format': {'type': 'json_object'}} if json_mode else {},
     )
-    record_helper_call(llm.model, llm.max_tokens)
     return llm.complete(prompt).text
 
 

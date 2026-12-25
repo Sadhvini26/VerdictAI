@@ -200,7 +200,7 @@ def _check_premise_correction(complete, question, answer, evidence):
     return PremiseCorrection(result['assumption'], result['correction'], passage, quote, reason.strip())
 
 
-def _audit_sensitive(complete, answer, evidence, start_id, *, strict=False):
+def _audit_sensitive(complete, answer, evidence, start_id):
     statements = _sensitive_statements(answer)
     if not statements:
         return ()
@@ -240,11 +240,6 @@ def _audit_sensitive(complete, answer, evidence, start_id, *, strict=False):
             else:
                 ids.append(citation['passage'])
         reason = raw.get('reason')
-        if strict and (len(matches) != 1 or raw.get('status') not in {'supported', 'unsupported', 'contradicted'}
-                       or type(raw.get('explicit_support')) is not bool
-                       or not isinstance(citations, list) or not isinstance(reason, str) or not reason.strip()
-                       or (raw.get('status') == 'supported' and not valid)):
-            raise ValueError('Malformed sensitive-statement audit; not a prediction.')
         supported = (raw.get('status') == 'supported' and raw.get('explicit_support') is True
                      and valid and isinstance(reason, str) and bool(reason.strip()))
         output.append(ClaimVerdict(
@@ -257,7 +252,7 @@ def _audit_sensitive(complete, answer, evidence, start_id, *, strict=False):
 
 def evaluate_legal(
     complete: Callable[[str], str], question: str, answer: str,
-    evidence: tuple[Evidence, ...], *, strict: bool = False,
+    evidence: tuple[Evidence, ...],
 ) -> LegalReview:
     """Extract claim units, review each, and downgrade malformed citations."""
     if not question.strip() or not answer.strip() or not evidence:
@@ -273,17 +268,6 @@ def evaluate_legal(
         'Return {"claims":["claim text", ...]}.',
         {'question': question, 'answer': answer})
     claim_texts = extracted.get('claims')
-    return review_claim_units(complete, question, answer, evidence, claim_texts, strict=strict)
-
-
-def review_claim_units(complete, question, answer, evidence, claim_texts, *, strict=False):
-    """Production verdict stage, also usable without model-based claim extraction.
-
-    strict=True is an evaluation-only validation mode: malformed verdicts are
-    errors rather than research predictions. Normal Ask behavior is unchanged.
-    """
-    if not question.strip() or not answer.strip() or not evidence or len(answer) > 20000:
-        raise ValueError('Valid question, answer and evidence are required.')
     if (not isinstance(claim_texts, list) or not 1 <= len(claim_texts) <= 40
             or any(not isinstance(text, str) or not text.strip() or len(text) > 2000
                    for text in claim_texts)):
@@ -318,20 +302,6 @@ def review_claim_units(complete, question, answer, evidence, claim_texts, *, str
     verdicts = review.get('verdicts')
     if not isinstance(verdicts, list):
         raise ValueError('Evaluator omitted claim verdicts.')
-    if strict:
-        expected = set(range(1, len(claim_texts) + 1))
-        ids = [raw.get('id') for raw in verdicts if isinstance(raw, dict)]
-        if (len(ids) != len(verdicts) or any(type(i) is not int for i in ids)
-                or len(ids) != len(expected) or set(ids) != expected):
-            raise ValueError('Malformed or incomplete claim verdict IDs.')
-        for raw in verdicts:
-            refs = raw.get('evidence_ids')
-            if (raw.get('status') not in {'supported', 'unsupported', 'contradicted'}
-                    or not isinstance(refs, list)
-                    or any(type(i) is not int or not 1 <= i <= len(evidence) for i in refs)
-                    or not isinstance(raw.get('reason'), str) or not raw['reason'].strip()
-                    or (raw['status'] != 'unsupported' and not refs)):
-                raise ValueError('Malformed claim verdict; not a classification prediction.')
     by_id = {}
     for raw in verdicts:
         if not isinstance(raw, dict) or type(raw.get('id')) is not int:
@@ -357,7 +327,7 @@ def review_claim_units(complete, question, answer, evidence, claim_texts, *, str
     claims = tuple(by_id.get(index, ClaimVerdict(
         index, text.strip(), 'unsupported', (), 'The evaluator omitted this claim verdict.'))
         for index, text in enumerate(claim_texts, 1))
-    claims = _reconcile_audits(claims, _audit_sensitive(complete, answer, evidence, len(claims), strict=strict))
+    claims = _reconcile_audits(claims, _audit_sensitive(complete, answer, evidence, len(claims)))
     context_relevance = _unit_score(review.get('context_relevance'), 'context relevance')
     answer_relevance = _unit_score(review.get('answer_relevance'), 'answer relevance')
     feedback = review['feedback'].strip()

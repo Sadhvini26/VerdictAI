@@ -466,8 +466,8 @@ This public repository does not currently contain an authorized `LICENSE` file a
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Changes affecting research behavior must include deterministic tests and a clear statement of their compatibility with the published method.
 
-## Research evaluation and paper draft
+## Claim verification, failure diagnosis and research notes
 
-See [README_RESEARCH_EVALUATION.md](README_RESEARCH_EVALUATION.md) for the optional claim-verification and three-policy recovery experiments, annotation procedures, dry runs, rate-limit checkpoints and reports. These tools reuse the application's production review and diagnosis functions. Provisional benchmark labels and dry runs are not measured accuracy or evidence of a performance improvement.
+The Application interface retains claim-level evidence review and bounded failure diagnosis for normal questions. The standalone claim/recovery research benchmarks, annotation tools, Research Evaluation tab and diagnosis latency comparison were removed on 25 December 2026. Metadata and query-decomposition retrieval comparisons remain available.
 
-[VERDICTAI_RESEARCH_PAPER_DRAFT.md](VERDICTAI_RESEARCH_PAPER_DRAFT.md) separates inspected implementation, completed historical retrieval measurements and answer-quality experiments that remain pending. The earlier [PROJECT_APPLICATION_RESEARCH_SUMMARY.md](PROJECT_APPLICATION_RESEARCH_SUMMARY.md) and snapshot record the audit before these additional research tools were added.
+[VERDICTAI_RESEARCH_PAPER_DRAFT.md](VERDICTAI_RESEARCH_PAPER_DRAFT.md), [PROJECT_APPLICATION_RESEARCH_SUMMARY.md](PROJECT_APPLICATION_RESEARCH_SUMMARY.md) and the audit snapshot preserve earlier implementation and measurement records. Their historical benchmark descriptions do not imply that the removed tools are still available.

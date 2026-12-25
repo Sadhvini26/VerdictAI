@@ -51,7 +51,6 @@ from legal_review_agent import Evidence, evaluate_legal, evidence_from_nodes, re
 from failure_diagnosis import Diagnosis, diagnose, POLICY_VERSION
 from claim_repair import retain_supported_claims, extract_source_answer, NoSupportedRepair
 from provider_limits import raise_if_rate_limited
-from diagnosis_latency import MeasuredEngine, compare_latency, render_latency
 from research_policy import (
     QualityScores,
     QualityThresholds,
@@ -695,83 +694,6 @@ from llama_index.core.schema import QueryBundle
 
 
 
-def check_diagnosis_latency(query, explicit_filters='', repeats=1):
-    """Time two recovery policies using the same draft and claim reviewer."""
-    if query_engine is None:
-        return 'Index PDFs before checking latency.', None
-    query = (query or '').strip()
-    if not query:
-        return 'Enter a question for the latency check.', None
-    try:
-        from dataclasses import asdict
-        from datetime import datetime, timezone
-        filters = extract_query_metadata(query, metadata_catalog)
-        filters.update(parse_explicit_filters(explicit_filters))
-        base, children = select_nodes(corpus_base_nodes, corpus_all_nodes, filters)
-        if not base:
-            return 'No documents match these filters; there is no recovery latency to measure.', None
-        engine = (query_engine if len(base) == len(corpus_base_nodes)
-                  else build_query_engine(base, children, embed_model))
-        measured = MeasuredEngine(engine)
-        def initialize():
-            retrievals, generations = measured.retrieval_calls, measured.generation_calls
-            nodes = retrieve_with_plan(measured, query, QueryPlan(), k=3)
-            sufficient, reason = assess_context(query, nodes)
-            if not sufficient:
-                return {'error': 'context_assessment_unavailable' if 'unavailable' in reason.lower()
-                        else 'No sufficient initial context; choose an answerable question.'}
-            draft = str(measured.synthesize(QueryBundle(query_str=query), nodes)).strip()
-            if not draft:
-                return {'error': 'empty_answer'}
-            evidence = evidence_from_nodes(nodes)
-            review = evaluate_legal(lambda prompt: _complete(prompt, json_mode=True, max_tokens=4096),
-                                    query, draft, evidence)
-            return dict(nodes=nodes, sufficient=True, reason=reason, draft=draft, review=review,
-                        evidence=[asdict(item) for item in evidence], assessment=asdict(review),
-                        retrieval_calls=measured.retrieval_calls-retrievals,
-                        generation_calls=measured.generation_calls-generations)
-        def recover(mode, initial):
-            retrievals, generations = measured.retrieval_calls, measured.generation_calls
-            verdict = diagnose(initial['review'], THRESHOLDS)
-            trace = {}
-            if mode == 'targeted_diagnosis' or verdict.action == 'accept':
-                _query_with_legal_review(query, measured, trace=trace, initial=initial,
-                    initial_review=initial['review'], allow_correction=mode == 'targeted_diagnosis')
-            else:
-                review = initial['review']
-                search = refine_query(query, QualityScores(review.answer_relevance,
-                    review.context_relevance, review.groundedness))
-                if not search.strip() or search.strip() == query:
-                    trace = dict(accepted=False, error=None, diagnosis='refinement_unchanged',
-                                 final_answer=initial['draft'], evidence=initial['evidence'])
-                else:
-                    nodes = retrieve_with_plan(measured, search, QueryPlan(), k=3)
-                    sufficient, reason = assess_context(query, nodes)
-                    draft = (str(measured.synthesize(QueryBundle(query_str=query), nodes)).strip()
-                             if sufficient else '')
-                    revised = dict(nodes=nodes, sufficient=sufficient, reason=reason, draft=draft)
-                    _query_with_legal_review(query, measured, trace=trace, initial=revised,
-                                            allow_correction=False)
-            trace.update(retrieval_calls=measured.retrieval_calls-retrievals,
-                         generation_calls=measured.generation_calls-generations,
-                         correction_attempted=verdict.action != 'accept')
-            return trace
-        folder = RUNTIME_DIR / 'latency'
-        folder.mkdir(parents=True, exist_ok=True)
-        path = folder / ('diagnosis-latency-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '.json')
-        def save(result):
-            payload = dict(query=query, filters=filters, model=GROQ_MODEL,
-                           policy_version=POLICY_VERSION, decomposition=False, **result)
-            temporary = path.with_suffix('.tmp')
-            temporary.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding='utf-8')
-            temporary.replace(path)
-        result = compare_latency(initialize, recover, int(repeats), checkpoint=save)
-        return render_latency(result), str(path)
-    except Exception as exc:
-        LOGGER.exception('Diagnosis latency check failed')
-        return f'Latency check unavailable ({type(exc).__name__}). No improvement can be inferred.', None
-
-
 def benchmark_retrieval(benchmark_file=None, k=3):
     if query_engine is None:
         return "Index PDFs before running a benchmark."
@@ -999,24 +921,6 @@ with gr.Blocks(title="Legal Query RAG") as demo:
         decomposition_file = gr.File(label='Raw decomposition comparison JSON')
         decomposition_button.click(benchmark_decomposition, inputs=[benchmark_file, decomposition_k],
                                    outputs=[decomposition_output, decomposition_file])
-        gr.Markdown('## Failure diagnosis latency check')
-        gr.Markdown('Compare one query-refinement recovery with one targeted diagnosis recovery. '
-                    'Both share the initial answer and claim review. Uses Groq calls; '
-                    'this measures current recovery time and does not reproduce a paper baseline.')
-        latency_query = gr.Textbox(label='Question for the latency check')
-        latency_filters = gr.Textbox(label='Optional metadata filters (JSON)', value='')
-        latency_repeats = gr.Slider(minimum=1, maximum=3, value=1, step=1, label='Paired timing repeats')
-        latency_button = gr.Button('Compare recovery latency')
-        latency_report = gr.Markdown()
-        latency_export = gr.File(label='Measured timings, decisions and diagnostic drafts (JSON)')
-        latency_button.click(check_diagnosis_latency,
-            inputs=[latency_query, latency_filters, latency_repeats],
-            outputs=[latency_report, latency_export])
-
-    with gr.Tab("Research Evaluation"):
-        import sys
-        from research_evaluation_ui import build_research_tab
-        build_research_tab(sys.modules[__name__])
 
 
 if __name__ == "__main__":
